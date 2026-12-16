@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf7f8">
+  <meta name="description" content="Una invitación especial al bautizo de Aarón y Liam.">
+  <title>Una invitación especial | Bautizo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="scene">
+    <div class="intro" id="intro">
+      <p class="eyebrow">UNA CELEBRACIÓN MUY ESPECIAL</p>
+      <h1>Tenemos una invitación<br>para ti</h1>
+      <p class="intro-copy">Una pequeña sorpresa te espera dentro de este sobre.</p>
+
+      <button class="envelope-button" id="openEnvelope" aria-label="Abrir el sobre">
+        <span class="envelope" id="envelope">
+          <span class="envelope-back"></span>
+          <span class="letter-peek"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="seal">✦</span>
+        </span>
+        <span class="tap-label">Toca el sobre para abrirlo</span>
+      </button>
+    </div>
+
+    <section class="reveal hidden" id="reveal" aria-live="polite">
+      <p class="eyebrow">UNA SORPRESA PARA TI</p>
+      <h2>¡Descubre tu invitación!</h2>
+      <p class="instruction">Raspa la tarjeta con tu dedo o con el mouse.</p>
+
+      <div class="card-stage">
+        <div class="scratch-card" id="scratchCard">
+          <div class="card-face card-back">
+            <div class="scratch-heading">Una bendición especial</div>
+            <div class="scratch-star star-one">✦</div>
+            <div class="scratch-star star-two">✧</div>
+            <div class="scratch-message">
+              <span class="tiny-label">PARA DESCUBRIR</span>
+              <strong>Raspa aquí</strong>
+              <span>y descubre todos los detalles</span>
+            </div>
+            <canvas id="scratchCanvas" aria-label="Raspa esta superficie para descubrir la invitación"></canvas>
+            <div class="scratch-footer">Con cariño, te esperamos ♡</div>
+          </div>
+          <div class="card-face card-front">
+            <img src="invitacion.webp" alt="Invitación al bautizo de Aarón y Liam">
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="hint">✨ Puedes raspar con el dedo o el mouse</p>
+      <button class="restart-button" id="restart">Volver al inicio</button>
+    </section>
+
+    <footer>Hecho con cariño ♡ 
+      att:Catalina Villamizar</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
