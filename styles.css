@@ -245,6 +245,9 @@ h2 {
   top: 7%;
   left: 5%;
   right: 5%;
+}
+
+.scratch-heading {
   font-family: "DM Serif Display", Georgia, serif;
   font-size: clamp(1.2rem, 5vw, 1.7rem);
 }
