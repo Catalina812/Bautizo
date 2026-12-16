@@ -3,7 +3,7 @@ INVITACIÓN INTERACTIVA DE BAUTIZO
 Archivos:
 - index.html: estructura de la página.
 - styles.css: colores, diseño y animaciones.
-- script.js: apertura del sobre y raspado.
+- script.js: apertura del sobre y raspado (la invitación queda debajo de la capa dorada; no se voltea la tarjeta, así funciona bien en iPhone/Safari).
 - invitacion.webp: imagen original de la invitación.
 
 PRUEBA LOCAL:
