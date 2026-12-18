@@ -11,6 +11,10 @@ const progressBar = document.getElementById("progressBar");
 const confetti = document.getElementById("confetti");
 const revealAllButton = document.getElementById("revealAll");
 const restartButton = document.getElementById("restart");
+const rsvp = document.getElementById("rsvp");
+const rsvpResponse = document.getElementById("rsvpResponse");
+const rsvpYesButton = document.getElementById("rsvpYes");
+const rsvpNoButton = document.getElementById("rsvpNo");
 
 const BRUSH_RADIUS = 24;
 const REVEAL_AT = 0.5; // 50 % raspado = se muestra todo
@@ -143,6 +147,8 @@ function resetState() {
   hint.textContent = "✨ Sigue raspando hasta descubrirla";
   instruction.textContent = "Raspa la tarjeta dorada con tu dedo o con el mouse.";
   revealAllButton.classList.add("hidden");
+  rsvp.classList.add("hidden");
+  rsvpResponse.textContent = "";
 }
 
 /* ---------- Raspado ---------- */
@@ -208,6 +214,12 @@ function revealInvitation() {
   launchConfetti();
 }
 
+canvas.addEventListener("transitionend", (event) => {
+  if (event.target === canvas && event.propertyName === "opacity" && hasRevealed) {
+    rsvp.classList.remove("hidden");
+  }
+});
+
 function launchConfetti() {
   const colors = ["#f2c75c", "#ffe08a", "#8fd0dd", "#5fb3c4", "#ffffff"];
   confetti.innerHTML = "";
@@ -261,6 +273,14 @@ window.addEventListener("resize", () => {
 });
 
 revealAllButton.addEventListener("click", revealInvitation);
+
+rsvpYesButton.addEventListener("click", () => {
+  rsvpResponse.textContent = "¡Qué alegría! Te esperamos con mucho cariño. 💙";
+});
+
+rsvpNoButton.addEventListener("click", () => {
+  rsvpResponse.textContent = "Te extrañaremos, pero gracias por avisarnos. 💙";
+});
 
 restartButton.addEventListener("click", () => {
   reveal.classList.add("hidden");
