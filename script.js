@@ -12,9 +12,12 @@ const confetti = document.getElementById("confetti");
 const revealAllButton = document.getElementById("revealAll");
 const restartButton = document.getElementById("restart");
 const rsvp = document.getElementById("rsvp");
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpNameInput = document.getElementById("rsvpName");
+const rsvpHoneypot = document.getElementById("rsvpWebsite");
 const rsvpResponse = document.getElementById("rsvpResponse");
-const rsvpYesButton = document.getElementById("rsvpYes");
-const rsvpNoButton = document.getElementById("rsvpNo");
+
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyoRzTMwoS3B2jUdkX88qYtPDSqOG0s5VQRTUCF5LEbjfga5x8cjWWGgwLumIuhlM0/exec";
 
 const BRUSH_RADIUS = 24;
 const REVEAL_AT = 0.5; // 50 % raspado = se muestra todo
@@ -148,6 +151,7 @@ function resetState() {
   instruction.textContent = "Raspa la tarjeta dorada con tu dedo o con el mouse.";
   revealAllButton.classList.add("hidden");
   rsvp.classList.add("hidden");
+  rsvpForm.reset();
   rsvpResponse.textContent = "";
 }
 
@@ -274,12 +278,45 @@ window.addEventListener("resize", () => {
 
 revealAllButton.addEventListener("click", revealInvitation);
 
-rsvpYesButton.addEventListener("click", () => {
-  rsvpResponse.textContent = "¡Qué alegría! Te esperamos con mucho cariño. 💙";
-});
+rsvpForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!rsvpForm.reportValidity()) return;
+  if (rsvpHoneypot.value) return;
 
-rsvpNoButton.addEventListener("click", () => {
-  rsvpResponse.textContent = "Te extrañaremos, pero gracias por avisarnos. 💙";
+  if (!RSVP_ENDPOINT) {
+    rsvpResponse.textContent = "La confirmación todavía no está conectada. Por favor, avísanos directamente.";
+    return;
+  }
+
+  const response = event.submitter?.value;
+  if (response !== "yes" && response !== "no") return;
+
+  const submitButtons = rsvpForm.querySelectorAll("button[type='submit']");
+  submitButtons.forEach((button) => { button.disabled = true; });
+  rsvpResponse.textContent = "Enviando tu respuesta…";
+
+  const formData = new URLSearchParams({
+    name: rsvpNameInput.value.trim(),
+    response,
+    website: rsvpHoneypot.value
+  });
+
+  try {
+    await fetch(RSVP_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: formData.toString()
+    });
+    rsvpResponse.textContent = response === "yes"
+      ? "¡Gracias! Te esperamos con mucho cariño. 💙"
+      : "Gracias por avisarnos. Te extrañaremos. 💙";
+    rsvpForm.reset();
+  } catch {
+    rsvpResponse.textContent = "No se pudo enviar. Inténtalo de nuevo o avísanos directamente.";
+  } finally {
+    submitButtons.forEach((button) => { button.disabled = false; });
+  }
 });
 
 restartButton.addEventListener("click", () => {
