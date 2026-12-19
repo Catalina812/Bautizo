@@ -411,6 +411,46 @@ h2 {
   line-height: 1.3;
 }
 
+.rsvp-form {
+  width: min(100%, 340px);
+  margin: 0 auto;
+}
+
+.rsvp-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--cream);
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rsvp-input {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(242, 199, 92, .7);
+  border-radius: 6px;
+  color: var(--cream);
+  background: rgba(255, 255, 255, .1);
+  font: inherit;
+}
+
+.rsvp-input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.rsvp-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .rsvp-actions {
   display: flex;
   flex-wrap: wrap;
@@ -438,6 +478,12 @@ h2 {
   color: #4a3510;
 }
 
+.rsvp-button:disabled {
+  cursor: wait;
+  opacity: .65;
+  transform: none;
+}
+
 .rsvp-yes {
   border-color: var(--gold);
   background: var(--gold);
@@ -449,6 +495,13 @@ h2 {
   margin: 12px 0 0;
   color: var(--ink-soft);
   font-size: .82rem;
+  line-height: 1.5;
+}
+
+.rsvp-privacy {
+  margin: 8px 0 0;
+  color: rgba(233, 247, 250, .55);
+  font-size: .68rem;
   line-height: 1.5;
 }
 

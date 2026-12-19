@@ -69,11 +69,20 @@
 
       <section class="rsvp hidden" id="rsvp" aria-labelledby="rsvpQuestion">
         <h3 id="rsvpQuestion">¿Nos acompañas en este día tan especial?</h3>
-        <div class="rsvp-actions">
-          <button class="rsvp-button rsvp-yes" id="rsvpYes" type="button">Sí, ahí estaré</button>
-          <button class="rsvp-button rsvp-no" id="rsvpNo" type="button">No podré ir</button>
-        </div>
+        <form class="rsvp-form" id="rsvpForm">
+          <label class="rsvp-label" for="rsvpName">Tu nombre</label>
+          <input class="rsvp-input" id="rsvpName" name="name" type="text" autocomplete="name" maxlength="100" required>
+          <div class="rsvp-actions">
+            <button class="rsvp-button rsvp-yes" type="submit" name="response" value="yes">Sí, ahí estaré</button>
+            <button class="rsvp-button rsvp-no" type="submit" name="response" value="no">No podré ir</button>
+          </div>
+          <div class="rsvp-honeypot" aria-hidden="true">
+            <label for="rsvpWebsite">Deja este campo vacío</label>
+            <input id="rsvpWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+        </form>
         <p class="rsvp-response" id="rsvpResponse" aria-live="polite"></p>
+        <p class="rsvp-privacy">Tu nombre y respuesta se guardarán para organizar la celebración.</p>
       </section>
 
       <div class="actions">
