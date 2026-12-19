@@ -12,9 +12,9 @@ const confetti = document.getElementById("confetti");
 const revealAllButton = document.getElementById("revealAll");
 const restartButton = document.getElementById("restart");
 const rsvp = document.getElementById("rsvp");
-const rsvpForm = document.getElementById("rsvpForm");
-const rsvpNameInput = document.getElementById("rsvpName");
-const rsvpHoneypot = document.getElementById("rsvpWebsite");
+let rsvpForm = document.getElementById("rsvpForm");
+let rsvpNameInput = document.getElementById("rsvpName");
+let rsvpHoneypot = document.getElementById("rsvpWebsite");
 const rsvpResponse = document.getElementById("rsvpResponse");
 
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyoRzTMwoS3B2jUdkX88qYtPDSqOG0s5VQRTUCF5LEbjfga5x8cjWWGgwLumIuhlM0/exec";
@@ -278,6 +278,41 @@ window.addEventListener("resize", () => {
 
 revealAllButton.addEventListener("click", revealInvitation);
 
+function ensureRSVPForm() {
+  if (rsvpForm) return;
+
+  const actions = rsvp.querySelector(".rsvp-actions");
+  rsvpForm = document.createElement("form");
+  rsvpForm.className = "rsvp-form";
+  rsvpForm.id = "rsvpForm";
+
+  const label = document.createElement("label");
+  label.className = "rsvp-label";
+  label.htmlFor = "rsvpName";
+  label.textContent = "Tu nombre";
+
+  rsvpNameInput = document.createElement("input");
+  rsvpNameInput.className = "rsvp-input";
+  rsvpNameInput.id = "rsvpName";
+  rsvpNameInput.name = "name";
+  rsvpNameInput.type = "text";
+  rsvpNameInput.autocomplete = "name";
+  rsvpNameInput.maxLength = 100;
+  rsvpNameInput.required = true;
+
+  rsvpHoneypot = document.createElement("input");
+  rsvpHoneypot.id = "rsvpWebsite";
+  rsvpHoneypot.name = "website";
+  rsvpHoneypot.type = "text";
+  rsvpHoneypot.tabIndex = -1;
+  rsvpHoneypot.autocomplete = "off";
+  rsvpHoneypot.hidden = true;
+
+  rsvpForm.append(label, rsvpNameInput, actions, rsvpHoneypot);
+  rsvp.insertBefore(rsvpForm, rsvpResponse);
+}
+
+ensureRSVPForm();
 rsvpForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!rsvpForm.reportValidity()) return;
