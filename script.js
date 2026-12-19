@@ -291,12 +291,15 @@ rsvpForm.addEventListener("submit", async (event) => {
   const response = event.submitter?.value;
   if (response !== "yes" && response !== "no") return;
 
+  const name = rsvpNameInput.value.trim();
   const submitButtons = rsvpForm.querySelectorAll("button[type='submit']");
   submitButtons.forEach((button) => { button.disabled = true; });
-  rsvpResponse.textContent = "Enviando tu respuesta…";
+  rsvpResponse.textContent = response === "yes"
+    ? `¡Gracias, ${name}! Te esperamos con mucho cariño. 💙`
+    : `Gracias por avisarnos, ${name}. Te extrañaremos. 💙`;
 
   const formData = new URLSearchParams({
-    name: rsvpNameInput.value.trim(),
+    name,
     response,
     website: rsvpHoneypot.value
   });
@@ -308,10 +311,6 @@ rsvpForm.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
       body: formData.toString()
     });
-    rsvpResponse.textContent = response === "yes"
-      ? "¡Gracias! Te esperamos con mucho cariño. 💙"
-      : "Gracias por avisarnos. Te extrañaremos. 💙";
-    rsvpForm.reset();
   } catch {
     rsvpResponse.textContent = "No se pudo enviar. Inténtalo de nuevo o avísanos directamente.";
   } finally {
