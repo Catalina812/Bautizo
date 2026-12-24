@@ -7,6 +7,7 @@ const canvas = document.getElementById("scratchCanvas");
 const ctx = canvas.getContext("2d", { willReadFrequently: true });
 const hint = document.getElementById("hint");
 const instruction = document.getElementById("instruction");
+const belowCardHint = document.getElementById("belowCardHint");
 const progressBar = document.getElementById("progressBar");
 const confetti = document.getElementById("confetti");
 const revealAllButton = document.getElementById("revealAll");
@@ -149,6 +150,7 @@ function resetState() {
   progressBar.style.width = "0%";
   hint.textContent = "✨ Sigue raspando hasta descubrirla";
   instruction.textContent = "Raspa la tarjeta dorada con tu dedo o con el mouse.";
+  belowCardHint.classList.add("hidden");
   revealAllButton.classList.add("hidden");
   rsvp.classList.add("hidden");
   rsvpForm.reset();
@@ -214,6 +216,7 @@ function revealInvitation() {
   card.classList.add("revealed"); // la capa dorada se desvanece (sin voltear la tarjeta)
   hint.textContent = "💙 ¡Sorpresa! Te esperamos en el bautizo de Aarón y Liam";
   instruction.textContent = "¡Aquí está tu invitación!";
+  belowCardHint.classList.remove("hidden");
   revealAllButton.classList.add("hidden");
   launchConfetti();
 }
