@@ -4,7 +4,7 @@ Archivos:
 - index.html: estructura de la página.
 - styles.css: colores, diseño y animaciones.
 - script.js: apertura del sobre y raspado (la invitación queda debajo de la capa dorada; no se voltea la tarjeta, así funciona bien en iPhone/Safari).
-- invitacion.webp: imagen original de la invitación.
+- invitacion.png: imagen de la invitación con el horario actualizado.
 
 PRUEBA LOCAL:
 1. Descomprime la carpeta.
@@ -21,6 +21,6 @@ PUBLICAR GRATIS CON GITHUB PAGES:
 7. Espera a que GitHub Pages publique el sitio. El enlace aparecerá en esa misma sección.
 
 IMPORTANTE:
-- No cambies el nombre de invitacion.webp a menos que también actualices el src en index.html.
+- No cambies el nombre de invitacion.png a menos que también actualices el src en index.html.
 - La página no usa PHP, bases de datos ni servidor propio.
 - El contenido y la imagen se cargan desde los archivos publicados.
